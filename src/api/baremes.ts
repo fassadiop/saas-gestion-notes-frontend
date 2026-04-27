@@ -1,19 +1,18 @@
+// src/api/baremes.ts
+
 import api from "./axios";
 
 export interface Bareme {
   id: number;
-
   classe: number;
   classe_nom: string;
-
   annee: number;
   annee_nom: string;
-
-  composante: number;
+  type: string;
+  composante: number | null;
   composante_nom: string;
-
+  matiere: number | null;
   matiere_nom: string;
-
   valeur_max: number;
 }
 
@@ -30,7 +29,7 @@ export const createBareme = async (data: {
   annee: number;
 }) => {
   const res = await api.post("/tenant/baremes/", data);
-  return res.data;
+  return res.data.results ?? res.data;
 };
 
 export const deleteBareme = async (id: number) => {

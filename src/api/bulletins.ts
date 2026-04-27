@@ -9,7 +9,7 @@ export const validerBulletinEnseignant = async (bulletinId: number) => {
   const res = await api.post(
     `/enseignant/bulletins/${bulletinId}/valider_enseignant/`
   );
-  return res.data;
+  return res.data.results ?? res.data;
 };
 
 export const exporterBulletinPdf = async (bulletinId: number) => {
@@ -17,5 +17,5 @@ export const exporterBulletinPdf = async (bulletinId: number) => {
     `/enseignant/bulletins/${bulletinId}/pdf/`,
     { responseType: "blob" }
   );
-  return res.data;
+  return res.data.results ?? res.data;
 };

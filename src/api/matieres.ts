@@ -13,6 +13,7 @@ export interface Matiere {
 export interface MatiereAvecMeta extends Matiere {
   composantes?: Composante[];
   composantes_count?: number;
+  has_composantes?: boolean;
   est_evaluable?: boolean;
 }
 
@@ -24,15 +25,14 @@ export interface Composante {
 }
 
 export const getMatieres = async () => {
-  const res = await api.get<Matiere[]>("/tenant/matieres/");
-  return res.data;
+  const res = await api.get("/tenant/matieres/");
+  return res.data.results ?? res.data;
 };
 
 export const getMatieresAdmin = async () => {
-  const res = await api.get<MatiereAvecMeta[]>(
-    "/tenant/matieres/"
-  );
-  return res.data;
+  const res = await api.get("/tenant/matieres/");
+
+  return res.data.results ?? res.data;
 };
 
 export const createMatiere = async (data: {
@@ -41,14 +41,14 @@ export const createMatiere = async (data: {
   actif?: boolean;
 }) => {
   const res = await api.post("/tenant/matieres/", data);
-  return res.data;
+  return res.data.results ?? res.data;
 };
 
 export const getComposantes = async (matiereId: number) => {
-  const res = await api.get<Composante[]>(
+  const res = await api.get(
     `/tenant/matieres/${matiereId}/composantes/`
   );
-  return res.data;
+  return res.data.results ?? res.data;
 };
 
 export const createComposante = async (data: {
@@ -60,7 +60,7 @@ export const createComposante = async (data: {
     "/tenant/composantes/",
     data
   );
-  return res.data;
+  return res.data.results ?? res.data;
 };
 
 export const deleteMatiere = async (id: number) => {

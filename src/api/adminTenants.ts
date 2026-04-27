@@ -8,9 +8,19 @@ export interface AdminTenant {
   tenant: number;
 }
 
-export const getAdminTenants = async (): Promise<AdminTenant[]> => {
-  const res = await api.get("/users/?role=ADMIN_TENANT");
-  return res.data;
+export const getAdminTenants = async () => {
+  try {
+    const res = await api.get("/admin-tenants/");
+
+    console.log("🔥 RAW API =", res.data);
+    console.log("🔥 TYPE =", typeof res.data);
+    console.log("🔥 IS ARRAY =", Array.isArray(res.data));
+
+    return res.data;
+  } catch (err: any) {
+    console.error("AUTH ERROR", err.response?.data);
+    return [];
+  }
 };
 
 export const createAdminTenant = async (data: {

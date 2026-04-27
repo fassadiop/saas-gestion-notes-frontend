@@ -8,11 +8,9 @@ export interface Classe {
   annee: number;          // id année scolaire
 }
 
-export const getClasses = async (anneeId?: number) => {
-  const params = anneeId ? { annee: anneeId } : {};
-  const res = await api.get<Classe[]>("/classes/", { params });
-  return res.data;
-};
+export function getClasses(anneeId: number) {
+  return api.get(`/classes/?annee=${anneeId}`).then(r => r.data.results);
+}
 
 export const createClasse = async (data: {
   nom: string;
@@ -21,5 +19,11 @@ export const createClasse = async (data: {
   annee: number;
 }) => {
   const res = await api.post("/classes/", data);
-  return res.data;
+  return res.data.results ?? res.data;
 };
+
+export const updateClasse = (id: number, data: any) =>
+  api.put(`/classes/${id}/`, data).then(res => res.data);
+
+export const deleteClasse = (id: number) =>
+  api.patch(`/classes/${id}/`, { actif: false });

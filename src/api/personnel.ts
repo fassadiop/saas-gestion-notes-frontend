@@ -3,24 +3,33 @@ import api from "./axios";
 export interface Personnel {
   id: number;
   username: string;
+  first_name?: string;
+  last_name?: string;
+  telephone?: string;
+  cni?: string;
   email: string;
   role: "DIRECTEUR" | "ENSEIGNANT";
+  is_active: boolean;
 }
 
 export const updatePersonnel = async (
   id: number,
   data: {
     username?: string;
+    first_name?: string;
+    last_name?: string;
+    telephone?: string;
+    cni?: string;
     email?: string;
     role?: string;
     password?: string;
   }
 ) => {
-  return api.put(`/users/${id}/`, data);
+  return api.patch(`/tenant/personnel/${id}/`, data);
 };
 
-export const getPersonnel = async () => {
-  const res = await api.get<Personnel[]>("/tenant/personnel/");
+export const getPersonnel = async (page: number = 1) => {
+  const res = await api.get(`/tenant/personnel/?page=${page}`);
   return res.data;
 };
 
@@ -30,7 +39,7 @@ export const createPersonnel = async (data: {
   role: "DIRECTEUR" | "ENSEIGNANT";
 }) => {
   const res = await api.post("/tenant/personnel/", data);
-  return res.data;
+  return res.data.results ?? res.data;
 };
 
 /* ============================

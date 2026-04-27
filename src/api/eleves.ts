@@ -12,26 +12,46 @@ export interface Eleve {
   matricule: string;
   nom: string;
   prenom: string;
-  date_naissance: string; // ISO
-  sexe: "M" | "F";
-  classe: number; // id classe
-}
-
-export const getEleves = async (classeId: number) => {
-  const res = await api.get<Eleve[]>("/eleves/", {
-    params: { classe: classeId },
-  });
-  return res.data;
-};
-
-export const createEleve = async (data: {
-  matricule: string;
-  nom: string;
-  prenom: string;
   date_naissance: string;
   sexe: "M" | "F";
   classe: number;
-}) => {
+  actif?: boolean;
+}
+
+/* ---------------- GET ---------------- */
+
+export const getEleves = async (classeId: number): Promise<Eleve[]> => {
+  const res = await api.get("/eleves/", {
+    params: {
+      classe: classeId,
+      actif: true,
+    },
+  });
+
+  return res.data.results ?? res.data;
+};
+
+/* ---------------- CREATE ---------------- */
+
+export const createEleve = async (data: Omit<Eleve, "id">): Promise<Eleve> => {
   const res = await api.post("/eleves/", data);
   return res.data;
+};
+
+/* ---------------- UPDATE ---------------- */
+
+export const updateEleve = async (
+  id: number,
+  data: Omit<Eleve, "id">
+): Promise<Eleve> => {
+  const res = await api.put(`/eleves/${id}/`, data);
+  return res.data;
+};
+
+/* ---------------- DELETE (SOFT) ---------------- */
+
+export const deleteEleve = async (id: number): Promise<void> => {
+  await api.patch(`/eleves/${id}/`, {
+    actif: false,
+  });
 };

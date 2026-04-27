@@ -8,14 +8,13 @@ export interface AnneeScolaire {
   actif: boolean;
 }
 
-export const getAnnees = async () => {
-  const res = await api.get<AnneeScolaire[]>("/annees/");
-  return res.data;
-};
+export function getAnnees() {
+  return api.get("/annees/").then(r => r.data.results);
+}
 
 export const getAnneeActive = async () => {
   const res = await api.get("/annees/active/");
-  return res.data; // { id, libelle, ... }
+  return res.data;
 };
 
 export const createAnnee = async (data: {
@@ -25,15 +24,15 @@ export const createAnnee = async (data: {
   actif: boolean;
 }) => {
   const res = await api.post("/annees/", data);
-  return res.data;
+  return res.data.results ?? res.data;
 };
 
 export const setActiveAnnee = async (id: number) => {
   const res = await api.post(`/annees/${id}/activer/`);
-  return res.data;
+  return res.data.results ?? res.data;
 };
 
 export const setInactiveAnnee = async (id: number) => {
   const res = await api.post(`/annees/${id}/desactiver/`);
-  return res.data;
+  return res.data.results ?? res.data;
 };

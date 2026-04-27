@@ -7,16 +7,30 @@ export interface AffectationClasse {
   classe_nom: string;
 }
 
-export const getAffectations = (enseignantId: number) =>
-  api.get<AffectationClasse[]>(
+/* ---------------- GET ---------------- */
+
+export const getAffectations = async (
+  enseignantId: number
+): Promise<AffectationClasse[]> => {
+  const res = await api.get(
     `/affectations-classes/?enseignant=${enseignantId}`
   );
 
-export const addAffectation = (data: {
+  return res.data.results ?? res.data;
+};
+
+/* ---------------- CREATE ---------------- */
+
+export const addAffectation = async (data: {
   enseignant: number;
   classe: number;
-}) =>
-  api.post("/affectations-classes/", data);
+}) => {
+  const res = await api.post("/affectations-classes/", data);
+  return res.data;
+};
 
-export const deleteAffectation = (id: number) =>
-  api.delete(`/affectations-classes/${id}/`);
+/* ---------------- DELETE ---------------- */
+
+export const deleteAffectation = async (id: number) => {
+  await api.delete(`/affectations-classes/${id}/`);
+};

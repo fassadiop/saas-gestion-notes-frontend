@@ -9,7 +9,7 @@ export interface Composante {
 
 export const getComposantes = async (matiereId: number) => {
   const res = await api.get(`/tenant/composantes/?matiere=${matiereId}`);
-  return res.data;
+  return res.data.results ?? res.data;
 };
 
 export const createComposante = async (data: Partial<Composante>) =>
@@ -20,7 +20,7 @@ export const updateComposante = async (
   data: { nom: string; type: "RESSOURCE" | "COMPETENCE" }
 ) => {
   const res = await api.patch(`/tenant/composantes/${id}/`, data);
-  return res.data;
+  return res.data.results ?? res.data;
 };
 
 export const deleteComposante = async (id: number) =>
