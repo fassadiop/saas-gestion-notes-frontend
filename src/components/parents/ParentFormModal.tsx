@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { createParent, updateParent } from "../../api/parent";
 import { getEleves, type Eleve } from "../../api/eleves";
 import { getClasses, type Classe } from "../../api/classes";
-
+import { getAnneeActive } from "../../api/annees";
 /* =======================
    Types
 ======================= */
@@ -12,6 +12,7 @@ interface ParentFormState {
   nom: string;
   email: string;
   telephone: string;
+  cni: string;
   classeId?: number;
   eleves: number[];
 }
@@ -22,10 +23,16 @@ interface ParentFormModalProps {
     user: {
       first_name: string;
       last_name: string;
+      telephone: string;
+      cni: string;
       email: string;
       username: string;
     };
-    eleves: number[];
+    eleves:  {
+      id: number;
+      prenom: string;
+      nom: string;
+    }[];
   };
   onClose: () => void;
   onSaved: () => void;
@@ -45,11 +52,13 @@ export default function ParentFormModal({
     prenom: parent?.user.first_name ?? "",
     nom: parent?.user.last_name ?? "",
     email: parent?.user.email ?? "",
-    telephone: parent?.user.username ?? "",
+    telephone: parent?.user.telephone ?? "",
+    cni: parent?.user.cni ?? "",
     classeId: undefined,
-    eleves: parent?.eleves ?? [],
+    eleves: parent?.eleves?.map(e => e.id) ?? [],
   });
 
+  const [anneeId, setAnneeId] = useState<number | null>(null);
   const [classes, setClasses] = useState<Classe[]>([]);
   const [eleves, setEleves] = useState<Eleve[]>([]);
   const [loadingEleves, setLoadingEleves] = useState(false);
@@ -58,8 +67,13 @@ export default function ParentFormModal({
      Load classes
   ======================= */
   useEffect(() => {
-    getClasses().then(setClasses);
+    getAnneeActive().then(a => setAnneeId(a.id));
   }, []);
+
+  useEffect(() => {
+    if (!anneeId) return;
+    getClasses(anneeId).then(setClasses);
+  }, [anneeId]);
 
   /* =======================
      Load élèves by classe
@@ -91,10 +105,13 @@ export default function ParentFormModal({
   ======================= */
   const submit = async () => {
     const payload = {
-      prenom: form.prenom,
-      nom: form.nom,
-      email: form.email,
-      telephone: form.telephone,
+      user: {
+        first_name: form.prenom,
+        last_name: form.nom,
+        email: form.email,
+        telephone: form.telephone,
+        cni: form.cni,
+      },
       eleves: form.eleves,
     };
 
@@ -143,6 +160,15 @@ export default function ParentFormModal({
           value={form.telephone}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
             setForm({ ...form, telephone: e.target.value })
+          }
+        />
+
+        <input
+          className="w-full border p-2"
+          placeholder="CNI"
+          value={form.cni}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+            setForm({ ...form, cni: e.target.value })
           }
         />
 

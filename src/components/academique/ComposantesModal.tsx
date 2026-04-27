@@ -89,22 +89,41 @@ export default function ComposantesModal({
   ===================== */
   if (matiere.type_evaluation === "DIRECTE") {
     return (
-      <Modal
-        open={open}
-        title={`Composantes – ${matiere.nom}`}
-        onClose={onClose}
-      >
-        <div className="space-y-4">
-          <p className="text-sm text-gray-600">
-            Cette matière est évaluée{" "}
-            <strong>directement</strong>.
-          </p>
-          <p className="text-sm italic text-gray-500">
-            Elle ne possède pas de composantes
-            (Ressources / Compétence).
-          </p>
-        </div>
-      </Modal>
+      <>
+        <Modal
+          open={open}
+          title={`Barème – ${matiere.nom}`}
+          onClose={onClose}
+        >
+          <div className="space-y-4">
+
+            <p className="text-sm text-gray-600">
+              Cette matière est évaluée{" "}
+              <strong>directement</strong>.
+            </p>
+
+            <p className="text-sm italic text-gray-500">
+              Elle ne possède pas de composantes.
+            </p>
+
+            <button
+              className="bg-purple-600 text-white px-4 py-2 rounded"
+              onClick={() => setOpenBaremeModal(true)}
+            >
+              ⚙️ Définir le barème
+            </button>
+
+          </div>
+        </Modal>
+
+        {/* 🔥 BARÈME MATIÈRE DIRECTE */}
+        <BaremeModal
+          open={openBaremeModal}
+          onClose={() => setOpenBaremeModal(false)}
+          matiereId={matiere.id}
+          matiereNom={matiere.nom}
+        />
+      </>
     );
   }
 
