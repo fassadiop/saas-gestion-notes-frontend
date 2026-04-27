@@ -25,7 +25,13 @@ export default function AdminTenantCreateModal({
   const [tenants, setTenants] = useState<Tenant[]>([]);
 
   useEffect(() => {
-    getTenants().then(setTenants);
+    getTenants().then((res: any) => {
+      if (Array.isArray(res)) {
+        setTenants(res);
+      } else {
+        setTenants(res.results || []);
+      }
+    });
   }, []);
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -36,17 +42,23 @@ export default function AdminTenantCreateModal({
         return;
     }
 
-    await createAdminTenant({
+    try {
+      await createAdminTenant({
         username,
         email,
         password,
         role: "ADMIN_TENANT",
         tenant_id: tenantId,
-    });
+      });
 
-    onCreated();
-    onClose();
-    };
+      onCreated();
+      onClose();
+
+    } catch (error: any) {
+      console.error(error);
+      alert("Erreur lors de la création");
+    }
+  };
 
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center">
@@ -85,9 +97,10 @@ export default function AdminTenantCreateModal({
           <select
             className="w-full border p-2 rounded"
             value={tenantId}
-            onChange={(e) =>
-              setTenantId(Number(e.target.value))
-            }
+            onChange={(e) => {
+              const value = e.target.value;
+              setTenantId(value ? Number(value) : "");
+            }}
             required
           >
             <option value="">

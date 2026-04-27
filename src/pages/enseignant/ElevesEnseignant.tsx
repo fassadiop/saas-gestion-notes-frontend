@@ -1,14 +1,18 @@
 import { useEffect, useState } from "react";
-import { getElevesClasse } from "../../api/enseignant";
-import { Link } from "react-router-dom";
-import type { EleveEnseignant } from "../../api/enseignant";
+import { getElevesByClasse } from "../../api/enseignant";
+import { Link, useParams } from "react-router-dom";
+import type { Eleve } from "../../api/enseignant";
 
 export default function ElevesEnseignant() {
-  const [eleves, setEleves] = useState<EleveEnseignant[]>([]);
+  const [eleves, setEleves] = useState<Eleve[]>([]);
+
+  const { classeId } = useParams<{ classeId: string }>(); // 🔥 typé
 
   useEffect(() => {
-    getElevesClasse().then(setEleves);
-  }, []);
+    if (classeId) {
+      getElevesByClasse(Number(classeId)).then(setEleves);
+    }
+  }, [classeId]);
 
   return (
     <div>
@@ -23,6 +27,7 @@ export default function ElevesEnseignant() {
             <th className="p-2">Action</th>
           </tr>
         </thead>
+
         <tbody>
           {eleves.map((e) => (
             <tr key={e.id} className="border-t">

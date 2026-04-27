@@ -83,7 +83,7 @@ export default function MatieresPage() {
         <div className="flex gap-3">
           {row.original.type_evaluation === "DIRECTE" && (
             <button
-              className="text-purple-600 underline"
+              className="inline-flex items-center px-2 py-1 text-xs font-medium rounded-full bg-purple-300 text-white-700"
               onClick={() => {
                 setSelectedMatiereForBareme(row.original);
                 setOpenBaremeModal(true);
@@ -93,7 +93,7 @@ export default function MatieresPage() {
             </button>
           )}
           <button
-            className="text-blue-600 underline"
+            className="inline-flex items-center px-2 py-1 text-xs font-medium rounded-full bg-blue-300 text-white-700"
             onClick={() => {
               setSelectedMatiere(row.original);
               setOpenComposantesModal(true);
@@ -103,7 +103,7 @@ export default function MatieresPage() {
           </button>
 
           <button
-            className="text-red-600 underline"
+            className="inline-flex items-center px-2 py-1 text-xs font-medium rounded-full bg-red-300 text-white-700"
             onClick={async () => {
               if (
                 window.confirm(

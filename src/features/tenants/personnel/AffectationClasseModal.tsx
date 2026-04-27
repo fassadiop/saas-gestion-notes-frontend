@@ -6,6 +6,7 @@ import {
 } from "../../../api/affectations";
 import { getClasses } from "../../../api/classes";
 import type { Personnel } from "../../../api/personnel";
+import { useAnnee } from "../../../context/AnneeContext";
 
 interface Classe {
   id: number;
@@ -24,13 +25,16 @@ export default function AffectationClasseModal({
   const [classes, setClasses] = useState<Classe[]>([]);
   const [affectations, setAffectations] = useState<any[]>([]);
   const [classeId, setClasseId] = useState<number | "">("");
+  const { anneeId } = useAnnee();
 
   const load = async () => {
-    const c = await getClasses();
+  if (!anneeId) return;
+
+  const c = await getClasses(anneeId);
     setClasses(c);
 
     const a = await getAffectations(enseignant.id);
-    setAffectations(a.data);
+    setAffectations(a);
   };
 
   useEffect(() => {

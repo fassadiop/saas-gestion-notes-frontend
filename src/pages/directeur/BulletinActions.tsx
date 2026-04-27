@@ -1,5 +1,4 @@
 import {
-  validerDirecteur,
   publierBulletin,
   telechargerPdf,
 } from "../../api/directeur";
@@ -8,9 +7,14 @@ import type { Bulletin } from "../../api/directeur";
 interface Props {
   bulletin: Bulletin;
   onUpdated: () => void;
+  onValiderDirecteur: (bulletin: Bulletin) => void;
 }
 
-export default function BulletinActions({ bulletin, onUpdated }: Props) {
+export default function BulletinActions({ 
+  bulletin, 
+  onUpdated, 
+  onValiderDirecteur 
+}: Props) {
   return (
     <div
       onClick={(e) => e.stopPropagation()} // 🔒 blindage supplémentaire
@@ -19,13 +23,12 @@ export default function BulletinActions({ bulletin, onUpdated }: Props) {
       {bulletin.statut === "VALIDE_ENSEIGNANT" && (
         <button
           type="button"
-          onClick={async (e) => {
+          onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
-            await validerDirecteur(bulletin.id);
-            onUpdated();
+            onValiderDirecteur(bulletin);
           }}
-          className="text-sm px-3 py-1 border rounded hover:bg-gray-100"
+          className="text-sm bg-blue-400 px-3 py-1 border rounded hover:bg-gray-100"
         >
           Valider
         </button>
@@ -40,7 +43,7 @@ export default function BulletinActions({ bulletin, onUpdated }: Props) {
             await publierBulletin(bulletin.id);
             onUpdated();
           }}
-          className="text-sm px-3 py-1 border rounded hover:bg-gray-100"
+          className="text-sm bg-green-500 px-3 py-1 border rounded hover:bg-green-100"
         >
           Publier
         </button>

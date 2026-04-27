@@ -1,8 +1,11 @@
 // src/features/saas/tenants/TenantEditModal.tsx
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Tenant } from "../../../api/tenants";
 import { updateTenant } from "../../../services/tenant.api";
+
+import { getAcademies } from "../../../api/academies";
+import { getInspections } from "../../../api/inspections";
 
 interface Props {
   tenant: Tenant;
@@ -21,13 +24,41 @@ export default function TenantEditModal({
     tenant.localisation ?? ""
   );
 
+  const [academie, setAcademie] = useState<any>(
+    tenant.academie ?? ""
+  );
+  const [inspection, setInspection] = useState<any>(
+    tenant.inspection ?? ""
+  );
+
+  const [academies, setAcademies] = useState<any[]>([]);
+  const [inspections, setInspections] = useState<any[]>([]);
+
+  // 🔁 Charger académies
+  useEffect(() => {
+    getAcademies().then(setAcademies);
+  }, []);
+
+  // 🔁 Charger inspections selon académie
+  useEffect(() => {
+    if (academie) {
+      getInspections(Number(academie)).then(setInspections);
+    } else {
+      setInspections([]);
+    }
+  }, [academie]);
+
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
     await updateTenant(tenant.id, {
       nom,
       code,
       localisation,
+      academie: academie ? Number(academie) : null,
+      inspection: inspection ? Number(inspection) : null,
     });
+
     onSaved();
     onClose();
   };
@@ -40,6 +71,8 @@ export default function TenantEditModal({
         </h2>
 
         <form onSubmit={onSubmit} className="space-y-3">
+
+          {/* NOM */}
           <input
             className="w-full border p-2 rounded"
             value={nom}
@@ -47,6 +80,7 @@ export default function TenantEditModal({
             placeholder="Nom"
           />
 
+          {/* CODE */}
           <input
             className="w-full border p-2 rounded"
             value={code}
@@ -54,6 +88,7 @@ export default function TenantEditModal({
             placeholder="Code"
           />
 
+          {/* LOCALISATION */}
           <input
             className="w-full border p-2 rounded"
             value={localisation}
@@ -61,6 +96,39 @@ export default function TenantEditModal({
             placeholder="Localisation"
           />
 
+          {/* ACADÉMIE */}
+          <select
+            className="w-full border p-2 rounded"
+            value={academie || ""}
+            onChange={(e) => {
+              setAcademie(e.target.value);
+              setInspection(""); // reset inspection
+            }}
+          >
+            <option value="">Choisir une académie</option>
+            {academies.map((a) => (
+              <option key={a.id} value={a.id}>
+                {a.nom}
+              </option>
+            ))}
+          </select>
+
+          {/* INSPECTION */}
+          <select
+            className="w-full border p-2 rounded"
+            value={inspection || ""}
+            onChange={(e) => setInspection(e.target.value)}
+            disabled={!academie}
+          >
+            <option value="">Choisir une inspection</option>
+            {inspections.map((i) => (
+              <option key={i.id} value={i.id}>
+                {i.nom}
+              </option>
+            ))}
+          </select>
+
+          {/* ACTIONS */}
           <div className="flex justify-end gap-2">
             <button
               type="button"
@@ -69,6 +137,7 @@ export default function TenantEditModal({
             >
               Annuler
             </button>
+
             <button
               type="submit"
               className="px-3 py-1 bg-blue-600 text-white rounded"

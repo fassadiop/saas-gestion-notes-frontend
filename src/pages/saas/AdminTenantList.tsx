@@ -9,6 +9,7 @@ import {
 import AdminTenantActions from "../../features/saas/adminTenants/AdminTenantActions";
 import AdminTenantEditModal from "../../features/saas/adminTenants/AdminTenantEditModal";
 import AdminTenantCreateModal from "../../features/saas/adminTenants/AdminTenantCreateModal";
+import api from "../../api/axios";
 
 export default function AdminTenantList() {
   const [admins, setAdmins] = useState<AdminTenant[]>([]);
@@ -16,8 +17,15 @@ export default function AdminTenantList() {
     useState<AdminTenant | null>(null);
   const [openCreate, setOpenCreate] = useState(false);
 
-  const loadAdmins = () => {
-    getAdminTenants().then(setAdmins);
+ const loadAdmins = async () => {
+    const res = await api.get("/admin-tenants/");
+    console.log("🔥 RESPONSE =", res.data);
+
+    if (Array.isArray(res.data)) {
+      setAdmins(res.data);
+    } else {
+      setAdmins(res.data.results || []);
+    }
   };
 
   useEffect(() => {
@@ -25,34 +33,27 @@ export default function AdminTenantList() {
   }, []);
 
   const columns = [
-    {
-      header: "Nom",
-      accessor: (row: AdminTenant) => row.username,
-    },
-    {
-      header: "Email",
-      accessor: (row: AdminTenant) => row.email,
-    },
-    {
-      header: "Établissement",
-      accessor: (row: AdminTenant) => row.tenant_nom,
-    },
-    {
-      header: "Statut",
-      accessor: (row: AdminTenant) =>
-        row.actif ? "Actif" : "Inactif",
-    },
-    {
-      header: "Actions",
-      accessor: (row: AdminTenant) => (
-        <AdminTenantActions
-          admin={row}
-          onEdit={setEditingAdmin}
-          onUpdated={loadAdmins}
-        />
-      ),
-    },
-  ];
+  { header: "Nom utilisateur", accessorKey: "username" },
+  { header: "Email", accessorKey: "email" },
+  { header: "Établissement", accessorKey: "tenant_nom" },
+
+  {
+    header: "Statut",
+    cell: ({ row }: any) =>
+      row.original.is_active ? "Actif" : "Inactif",
+  },
+
+  {
+    header: "Actions",
+    cell: ({ row }: any) => (
+      <AdminTenantActions
+        admin={row.original}
+        onEdit={setEditingAdmin}
+        onUpdated={loadAdmins}
+      />
+    ),
+  },
+];
 
   return (
     <div className="space-y-4">
@@ -71,7 +72,10 @@ export default function AdminTenantList() {
       </div>
 
       {/* TABLE */}
-      <DataTable<AdminTenant> columns={columns} data={admins} />
+      <DataTable
+        data={Array.isArray(admins) ? admins : []}
+        columns={columns}
+      />
 
       {/* MODALS */}
       {openCreate && (
