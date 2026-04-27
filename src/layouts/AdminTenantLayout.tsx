@@ -1,26 +1,37 @@
-import { Outlet, Link } from "react-router-dom";
+import { Outlet, Link, useLocation } from "react-router-dom";
 
 export default function AdminTenantLayout() {
+  const location = useLocation();
+
   return (
-    <div className="flex min-h-screen">
-      <aside className="w-64 bg-gray-900 text-white p-4">
-        <nav className="space-y-2">
-          <Link to="/tenant" className="block hover:underline">
-            Dashboard
-          </Link>
-          <Link to="/tenant/users" className="block hover:underline">
-            Utilisateurs
-          </Link>
-          <Link to="/tenant/classes" className="block hover:underline">
-            Classes
-          </Link>
-          <Link to="/tenant/eleves" className="block hover:underline">
-            Élèves
-          </Link>
+    <div className="flex h-screen bg-gray-100">
+
+      <aside className="w-64 bg-[#0f172a] text-white p-4">
+
+        <nav className="space-y-1">
+          {[
+            { path: "/tenant", label: "Dashboard" },
+            { path: "/tenant/users", label: "Utilisateurs" },
+            { path: "/tenant/classes", label: "Classes" },
+            { path: "/tenant/eleves", label: "Élèves" },
+          ].map((item) => (
+            <Link
+              key={item.path}
+              to={item.path}
+              className={`block px-3 py-2 rounded-lg ${
+                location.pathname.startsWith(item.path)
+                  ? "bg-[#2179fd]"
+                  : "text-gray-300 hover:bg-[#1e293b]"
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
+
       </aside>
 
-      <main className="flex-1 p-6 bg-gray-100">
+      <main className="flex-1 p-6">
         <Outlet />
       </main>
     </div>
