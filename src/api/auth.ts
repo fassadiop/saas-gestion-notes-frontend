@@ -7,6 +7,9 @@ export interface AuthUser {
   email: string;
   role: Role;
   tenant: number | null;
+  first_name: string;
+  last_name: string;
+  must_change_password: boolean;
 }
 
 export const loginApi = async (data: {
@@ -26,8 +29,23 @@ export const loginApi = async (data: {
     },
   });
 
+  const raw = userRes.data;
+
+  const user: AuthUser = {
+    id: raw.id,
+    username: raw.username,
+    email: raw.email,
+    role: raw.role,
+    tenant: raw.tenant,
+
+    // 🔥 mapping propre
+    first_name: raw.first_name,
+    last_name: raw.last_name,
+    must_change_password: raw.must_change_password,
+  };
+
   return {
     access,
-    user: userRes.data as AuthUser, // typé correctement maintenant
+    user,
   };
 };

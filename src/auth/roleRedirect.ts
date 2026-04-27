@@ -31,6 +31,12 @@ export function roleRedirect({
       case Roles.ADMIN_SAAS:
         return "/saas/change-password";
 
+      case Roles.ADMIN_IEF:
+        return "/saas/change-password";
+
+      case Roles.ADMIN_NATIONAL:
+        return "/national/change-password";
+
       default:
         return "/login";
     }
@@ -38,6 +44,15 @@ export function roleRedirect({
 
   // 🔽 Redirection normale par rôle
   switch (role) {
+    case Roles.ADMIN_NATIONAL:
+      return "/national/dashboard";
+
+    case Roles.ADMIN_ACADEMIE:
+      return "/academie/dashboard";
+
+    case Roles.ADMIN_IEF:
+      return "/ief/dashboard";
+
     case Roles.ADMIN_SAAS:
       return "/saas/tenants";
 
@@ -51,7 +66,7 @@ export function roleRedirect({
       return "/enseignant/dashboard";
 
     case Roles.PARENT:
-      return "/parent/bulletins";
+      return "/parent/dashboard";
 
     default:
       return "/login";

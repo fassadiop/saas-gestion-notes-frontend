@@ -46,7 +46,13 @@ export const AuthProvider = ({
   const refreshUser = async () => {
     const token = localStorage.getItem("access_token");
     if (!token) {
+      setUser(null);
       setLoading(false);
+
+      if (location.pathname !== "/login") {
+        navigate("/login", { replace: true });
+      }
+
       return;
     }
 
@@ -55,7 +61,11 @@ export const AuthProvider = ({
       setUser(res.data);
     } catch (e) {
       console.error("refreshUser failed", e);
+
+      localStorage.removeItem("access_token");
       setUser(null);
+
+      navigate("/login", { replace: true });
     } finally {
       setLoading(false);
     }
