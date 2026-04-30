@@ -1,8 +1,8 @@
 import {
   publierBulletin,
   telechargerPdf,
-} from "../../api/directeur";
-import type { Bulletin } from "../../api/directeur";
+} from "@/api/directeur";
+import type { Bulletin } from "@/api/directeur";
 
 interface Props {
   bulletin: Bulletin;

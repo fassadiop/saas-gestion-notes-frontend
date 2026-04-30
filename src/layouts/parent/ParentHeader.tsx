@@ -1,8 +1,8 @@
 // src/layouts/parent/ParentHeader.tsx
 
 import { useEffect, useState } from "react";
-import { useAuth } from "../../auth/AuthContext";
-import { getUnreadCount } from "../../api/notifications";
+import { useAuth } from "@/auth/AuthContext";
+import { getUnreadCount } from "@/api/notifications";
 
 export default function ParentHeader() {
   const { user, logout } = useAuth();

@@ -1,17 +1,17 @@
 // src/pages/saas/InspectionsPage.tsx
 
 import { useEffect, useState } from "react";
-import { DataTable } from "../../components/ui/DataTable";
+import { DataTable } from "@/components/ui/DataTable";
 
 import {
   getInspections,
-} from "../../api/inspections";
+} from "@/api/inspections";
 
-import { getAcademies } from "../../api/academies";
+import { getAcademies } from "@/api/academies";
 
-import InspectionActions from "../../features/saas/inspections/InspectionActions";
-import InspectionCreateModal from "../../features/saas/inspections/InspectionCreateModal";
-import InspectionEditModal from "../../features/saas/inspections/InspectionEditModal";
+import InspectionActions from "@/features/saas/inspections/InspectionActions";
+import InspectionCreateModal from "@/features/saas/inspections/InspectionCreateModal";
+import InspectionEditModal from "@/features/saas/inspections/InspectionEditModal";
 
 import type { ColumnDef } from "@tanstack/react-table";
 

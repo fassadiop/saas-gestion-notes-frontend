@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { DataTable } from "../../components/ui/DataTable";
-import { getTrimestres, getBulletinEleve } from "../../api/enseignant";
+import { DataTable } from "@/components/ui/DataTable";
+import { getTrimestres, getBulletinEleve } from "@/api/enseignant";
 import type { ColumnDef } from "@tanstack/react-table";
-import type { Trimestre } from "../../api/enseignant";
+import type { Trimestre } from "@/api/enseignant";
 
 /* =======================
    Types

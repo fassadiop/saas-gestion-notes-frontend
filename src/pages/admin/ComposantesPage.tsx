@@ -7,14 +7,14 @@ import type { ColumnDef } from "@tanstack/react-table";
 import {
   getComposantes,
   createComposante
-} from "../../api/matieres";
+} from "@/api/matieres";
 
 import type {
   Composante
-} from "../../api/matieres";
+} from "@/api/matieres";
 
-import { deleteComposante } from "../../api/composantes";
-import { DataTable } from "../../components/ui/DataTable";
+import { deleteComposante } from "@/api/composantes";
+import { DataTable } from "@/components/ui/DataTable";
 
 export default function ComposantesPage() {
   const { matiereId } = useParams<{ matiereId: string }>();

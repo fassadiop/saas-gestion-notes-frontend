@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { updatePersonnel } from "../../../api/personnel";
-import type { Personnel } from "../../../api/personnel";
+import { updatePersonnel } from "@/api/personnel";
+import type { Personnel } from "@/api/personnel";
 
 interface Props {
   personnel: Personnel;

@@ -6,9 +6,9 @@ import {
   deleteParent,
   type Parent,
   resetParentPassword,
-} from "../../api/parent";
-import ParentFormModal from "../../components/parents/ParentFormModal";
-import { DataTable } from "../../components/ui/DataTable";
+} from "@/api/parent";
+import ParentFormModal from "@/components/parents/ParentFormModal";
+import { DataTable } from "@/components/ui/DataTable";
 
 export default function ParentsPage() {
   const [parents, setParents] = useState<Parent[]>([]);

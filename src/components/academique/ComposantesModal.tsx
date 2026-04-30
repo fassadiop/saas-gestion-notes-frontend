@@ -5,11 +5,11 @@ import { Modal } from "../ui/Modal";
 import {
   getComposantes,
   createComposante,
-} from "../../api/matieres";
+} from "@/api/matieres";
 import {
   deleteComposante,
   updateComposante,
-} from "../../api/composantes";
+} from "@/api/composantes";
 import BaremeModal from "./BaremeModal";
 
 /* =====================

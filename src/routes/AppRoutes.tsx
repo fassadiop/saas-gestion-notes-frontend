@@ -1,70 +1,70 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-import Login from "../pages/auth/Login";
-import Unauthorized from "../pages/auth/Unauthorized";
-import RequireAuth from "../auth/RequireAuth";
-import { Roles } from "../rbac/roles";
+import Login from "@/pages/auth/Login";
+import Unauthorized from "@/pages/auth/Unauthorized";
+import RequireAuth from "@/auth/RequireAuth";
+import { Roles } from "@/rbac/roles";
 
 // Layouts
-import SaasLayout from "../layouts/SaasLayout";
-import AdminLayout from "../layouts/AdminLayout";
-import DirecteurLayout from "../layouts/DirecteurLayout";
-import EnseignantLayout from "../layouts/EnseignantLayout";
-import ParentLayout from "../layouts/parent/ParentLayout";
+import SaasLayout from "@/layouts/SaasLayout";
+import AdminLayout from "@/layouts/AdminLayout";
+import DirecteurLayout from "@/layouts/DirecteurLayout";
+import EnseignantLayout from "@/layouts/EnseignantLayout";
+import ParentLayout from "@/layouts/parent/ParentLayout";
 
 // SaaS
-import TenantsList from "../pages/saas/TenantsList";
-import TenantCreate from "../pages/saas/TenantCreate";
-import AdminTenantList from "../pages/saas/AdminTenantList";
+import TenantsList from "@/pages/saas/TenantsList";
+import TenantCreate from "@/pages/saas/TenantCreate";
+import AdminTenantList from "@/pages/saas/AdminTenantList";
 
 // Admin Tenant
-import AdminTenantDashboard from "../pages/tenant/Dashboard";
-import PersonnelPage from "../pages/admin/Personnel";
-import AnneesPage from "../pages/admin/Annees";
-import ClassesPage from "../pages/admin/Classes";
-import MatieresPage from "../pages/admin/MatieresPage";
-import ElevesPage from "../pages/admin/Eleves";
-import BaremesPage from "../pages/admin/BaremesPage";
-import CreateParentPage from "../pages/admin/CreateParentPage";
+import AdminTenantDashboard from "@/pages/tenant/Dashboard";
+import PersonnelPage from "@/pages/admin/Personnel";
+import AnneesPage from "@/pages/admin/Annees";
+import ClassesPage from "@/pages/admin/Classes";
+import MatieresPage from "@/pages/admin/MatieresPage";
+import ElevesPage from "@/pages/admin/Eleves";
+import BaremesPage from "@/pages/admin/BaremesPage";
+import CreateParentPage from "@/pages/admin/CreateParentPage";
 
 // Directeur
-import DirecteurDashboard from "../pages/directeur/DirecteurDashboard";
+import DirecteurDashboard from "@/pages/directeur/DirecteurDashboard";
 
 // Enseignant
-import EnseignantDashboard from "../pages/enseignant/Dashboard";
-import MesClassesPage from "../pages/enseignant/MesClassesPage";
-import ClasseElevesPage from "../pages/enseignant/ClasseElevesPage";
-import SaisieNotes from "../pages/enseignant/SaisieNotes";
-import BulletinElevePage from "../pages/enseignant/BulletinElevePage";
+import EnseignantDashboard from "@/pages/enseignant/Dashboard";
+import MesClassesPage from "@/pages/enseignant/MesClassesPage";
+import ClasseElevesPage from "@/pages/enseignant/ClasseElevesPage";
+import SaisieNotes from "@/pages/enseignant/SaisieNotes";
+import BulletinElevePage from "@/pages/enseignant/BulletinElevePage";
 
 // Parent
-import BulletinsParentPage from "../pages/parent/BulletinsParentPage";
-import ParentDashboardPage from "../pages/parent/src/pages/parent/ParentDashboardPage";
+import BulletinsParentPage from "@/pages/parent/BulletinsParentPage";
+import ParentDashboardPage from "@/pages/parent/src/pages/parent/ParentDashboardPage";
 
 // Auth
-import ChangePasswordPage from "../pages/auth/ChangePasswordPage";
-import ParentsPage from "../pages/directeur/ParentsPage";
-import DirecteurBulletins from "../pages/directeur/DirecteurBulletins";
-import InspectionsPage from "../pages/saas/InspectionsPage";
-import AcademiesPage from "../pages/saas/AcademiesPage";
-import TrimestresPage from "../pages/saas/TrimestresPage";
-import InscriptionListPage from "../features/inscription/pages/InscriptionListPage";
-import InscriptionCreatePage from "../features/inscription/pages/InscriptionCreatePage";
-import InscriptionDetailPage from "../features/inscription/pages/InscriptionDetailPage";
-import InscriptionEditPage from "../features/inscription/pages/InscriptionEditPage";
-import ParametresEcole from "../pages/admin/ParametresEcole";
-import VerifyBulletin from "../pages/public/VerifyBulletin";
-import DirecteurDocumentsPage from "../modules/documents/pages/DirecteurDocumentsPage";
-import ParentDocumentsPage from "../modules/documents/pages/ParentDocumentsPage";
-import DashboardIEF from "../features/dashboard/pages/DashboardIEF";
-import UsersPage from "../pages/saas/UsersPage";
-import CreateUserPage from "../pages/saas/CreateUserPage";
-import UserScopesPage from "../pages/saas/UserScopesPage";
-import IEFLayout from "../layouts/IEFLayout";
-import DashboardAcademie from "../pages/academie/DashboardAcademie";
-import AcademieLayout from "../layouts/AcademieLayout";
-import NationalLayout from "../layouts/NationalLayout";
-import AcademieDataTable from "../pages/academie/components/AcademieDataTable";
-import DashboardNational from "../pages/academie/DashboardNational";
+import ChangePasswordPage from "@/pages/auth/ChangePasswordPage";
+import ParentsPage from "@/pages/directeur/ParentsPage";
+import DirecteurBulletins from "@/pages/directeur/DirecteurBulletins";
+import InspectionsPage from "@/pages/saas/InspectionsPage";
+import AcademiesPage from "@/pages/saas/AcademiesPage";
+import TrimestresPage from "@/pages/saas/TrimestresPage";
+import InscriptionListPage from "@/features/inscription/pages/InscriptionListPage";
+import InscriptionCreatePage from "@/features/inscription/pages/InscriptionCreatePage";
+import InscriptionDetailPage from "@/features/inscription/pages/InscriptionDetailPage";
+import InscriptionEditPage from "@/features/inscription/pages/InscriptionEditPage";
+import ParametresEcole from "@/pages/admin/ParametresEcole";
+import VerifyBulletin from "@/pages/public/VerifyBulletin";
+import DirecteurDocumentsPage from "@/modules/documents/pages/DirecteurDocumentsPage";
+import ParentDocumentsPage from "@/modules/documents/pages/ParentDocumentsPage";
+import DashboardIEF from "@/features/dashboard/pages/DashboardIEF";
+import UsersPage from "@/pages/saas/UsersPage";
+import CreateUserPage from "@/pages/saas/CreateUserPage";
+import UserScopesPage from "@/pages/saas/UserScopesPage";
+import IEFLayout from "@/layouts/IEFLayout";
+import DashboardAcademie from "@/pages/academie/DashboardAcademie";
+import AcademieLayout from "@/layouts/AcademieLayout";
+import NationalLayout from "@/layouts/NationalLayout";
+import AcademieDataTable from "@/pages/academie/components/AcademieDataTable";
+import DashboardNational from "@/pages/academie/DashboardNational";
 
 export default function AppRoutes() {
   return (

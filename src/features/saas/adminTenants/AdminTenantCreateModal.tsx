@@ -1,8 +1,8 @@
 // src/features/saas/adminTenants/AdminTenantCreateModal.tsx
 
 import { useEffect, useState } from "react";
-import { createAdminTenant } from "../../../services/adminTenant.api";
-import { getTenants } from "../../../services/tenant.api";
+import { createAdminTenant } from "@/services/adminTenant.api";
+import { getTenants } from "@/services/tenant.api";
 
 interface Tenant {
   id: number;

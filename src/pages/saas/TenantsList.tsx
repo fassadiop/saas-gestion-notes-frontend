@@ -1,13 +1,13 @@
 // src/pages/saas/TenantsList.tsx
 
 import { useEffect, useState } from "react";
-import { DataTable } from "../../components/ui/DataTable";
-import TenantActions from "../../features/saas/tenants/TenantActions";
-import TenantEditModal from "../../features/saas/tenants/TenantEditModal";
+import { DataTable } from "@/components/ui/DataTable";
+import TenantActions from "@/features/saas/tenants/TenantActions";
+import TenantEditModal from "@/features/saas/tenants/TenantEditModal";
 import type { ColumnDef } from "@tanstack/react-table";
-import type { Tenant } from "../../api/tenants";
+import type { Tenant } from "@/api/tenants";
 import TenantCreateModal from "./TenantCreateModal";
-import api from "../../api/axios";
+import api from "@/api/axios";
 export default function TenantsList() {
   const [tenants, setTenants] = useState<Tenant[]>([]);
   const [editing, setEditing] = useState<any>(null);

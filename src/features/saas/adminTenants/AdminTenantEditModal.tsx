@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import {
   updateAdminTenant,
   type AdminTenant,
-} from "../../../services/adminTenant.api";
-import { getTenants } from "../../../services/tenant.api";
+} from "@/services/adminTenant.api";
+import { getTenants } from "@/services/tenant.api";
 
 interface Tenant {
   id: number;

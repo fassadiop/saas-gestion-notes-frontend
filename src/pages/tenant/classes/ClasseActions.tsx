@@ -2,7 +2,7 @@ import {
   activerClasse,
   desactiverClasse,
   type Classe,
-} from "../../../services/classes.api";
+} from "@/services/classes.api";
 
 export default function ClasseActions({
   classe,

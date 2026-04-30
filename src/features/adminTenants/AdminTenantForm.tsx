@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { createAdminTenant } from "../../api/adminTenants";
-import type { Tenant } from "../../api/tenants";
+import { createAdminTenant } from "@/api/adminTenants";
+import type { Tenant } from "@/api/tenants";
 
 interface Props {
   tenants: Tenant[];

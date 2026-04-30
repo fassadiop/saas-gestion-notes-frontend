@@ -7,7 +7,7 @@ import {
   getDashboardEnseignant,
   type Classe,
   type DashboardEnseignant,
-} from "../../api/enseignant";
+} from "@/api/enseignant";
 
 import {
   LineChart,

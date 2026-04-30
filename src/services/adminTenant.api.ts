@@ -1,7 +1,7 @@
 // src/services/adminTenant.api.ts
 
-import api from "../api/axios";
-import type { Tenant } from "../api/tenants";
+import api from "@/api/axios";
+import type { Tenant } from "@/api/tenants";
 
 export interface AdminTenant {
   id: number;

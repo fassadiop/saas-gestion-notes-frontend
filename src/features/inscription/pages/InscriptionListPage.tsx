@@ -1,8 +1,8 @@
 // src/features/inscription/pages/InscriptionListPage.tsx
 
 import { useEffect, useState } from "react";
-import { getInscriptions } from "../../../api/inscriptionService";
-import { DataTable } from "../../../components/ui/DataTable";
+import { getInscriptions } from "@/api/inscriptionService";
+import { DataTable } from "@/components/ui/DataTable";
 import { useNavigate } from "react-router-dom";
 
 export default function InscriptionListPage() {

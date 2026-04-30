@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { createParent, updateParent } from "../../api/parent";
-import { getEleves, type Eleve } from "../../api/eleves";
-import { getClasses, type Classe } from "../../api/classes";
-import { getAnneeActive } from "../../api/annees";
+import { createParent, updateParent } from "@/api/parent";
+import { getEleves, type Eleve } from "@/api/eleves";
+import { getClasses, type Classe } from "@/api/classes";
+import { getAnneeActive } from "@/api/annees";
 /* =======================
    Types
 ======================= */

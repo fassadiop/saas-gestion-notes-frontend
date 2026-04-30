@@ -1,11 +1,11 @@
 // src/pages/directeur/DirecteurBulletins.tsx
 
 import { useEffect, useState } from "react";
-import { getBulletins, validerBulletins, publierBulletins } from "../../api/directeur";
-import { DataTable } from "../../components/ui/DataTable";
+import { getBulletins, validerBulletins, publierBulletins } from "@/api/directeur";
+import { DataTable } from "@/components/ui/DataTable";
 import BulletinActions from "./BulletinActions";
 import { Search } from "lucide-react";
-import { validerBulletinsConseil } from "../../api/directeur";
+import { validerBulletinsConseil } from "@/api/directeur";
 
 export default function DirecteurBulletins() {
   const [showDecisionModal, setShowDecisionModal] = useState(false);

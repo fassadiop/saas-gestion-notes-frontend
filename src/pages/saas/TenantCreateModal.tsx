@@ -1,9 +1,9 @@
 // src/features/saas/tenants/TenantCreateModal.tsx
 
 import { useEffect, useState } from "react";
-import { createTenant } from "../../api/tenants";
-import { getAcademies } from "../../api/academies";
-import { getInspections } from "../../api/inspections";
+import { createTenant } from "@/api/tenants";
+import { getAcademies } from "@/api/academies";
+import { getInspections } from "@/api/inspections";
 
 type TenantForm = {
   nom: string;

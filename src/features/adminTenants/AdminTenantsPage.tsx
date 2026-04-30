@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { DataTable } from "../../components/ui/DataTable";
-import { Modal } from "../../components/ui/Modal";
-import { getAdminTenants } from "../../api/adminTenants";
-import { getTenants } from "../../api/tenants";
+import { DataTable } from "@/components/ui/DataTable";
+import { Modal } from "@/components/ui/Modal";
+import { getAdminTenants } from "@/api/adminTenants";
+import { getTenants } from "@/api/tenants";
 import AdminTenantForm from "./AdminTenantForm";
-import type { AdminTenant } from "../../api/adminTenants";
-import type { Tenant } from "../../api/tenants";
+import type { AdminTenant } from "@/api/adminTenants";
+import type { Tenant } from "@/api/tenants";
 
 export default function AdminTenantsPage() {
   const [rows, setRows] = useState<AdminTenant[]>([]);

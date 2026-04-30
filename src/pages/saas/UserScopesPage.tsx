@@ -1,7 +1,7 @@
 // src/pages/saas/UserScopesPage.tsx
 
 import { useEffect, useState } from "react";
-import api from "../../api/axios";
+import api from "@/api/axios";
 
 const UserScopesPage = () => {
   const [scopes, setScopes] = useState([]);

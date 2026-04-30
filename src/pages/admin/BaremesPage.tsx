@@ -3,17 +3,17 @@
 import { useEffect, useState } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 
-import { getClasses } from "../../api/classes";
-import { getMatieres, getComposantes } from "../../api/matieres";
-import { getAnnees } from "../../api/annees";
+import { getClasses } from "@/api/classes";
+import { getMatieres, getComposantes } from "@/api/matieres";
+import { getAnnees } from "@/api/annees";
 import {
   createBareme,
   getBaremes,
   deleteBareme,
-} from "../../api/baremes";
+} from "@/api/baremes";
 
-import type { Bareme } from "../../api/baremes";
-import { DataTable } from "../../components/ui/DataTable";
+import type { Bareme } from "@/api/baremes";
+import { DataTable } from "@/components/ui/DataTable";
 
 interface Matiere {
   id: number;

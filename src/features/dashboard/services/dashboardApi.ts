@@ -1,4 +1,4 @@
-import api from "../../../api/axios";
+import api from "@/api/axios";
 import type { DashboardIEFResponse } from "../types/dashboard.types";
 
 export const fetchDashboardIEF = async (): Promise<DashboardIEFResponse> => {

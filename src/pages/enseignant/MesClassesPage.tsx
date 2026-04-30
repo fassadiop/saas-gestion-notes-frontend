@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getClassesEnseignant } from "../../api/enseignant";
-import type { Classe } from "../../api/enseignant";
+import { getClassesEnseignant } from "@/api/enseignant";
+import type { Classe } from "@/api/enseignant";
 
 export default function MesClassesPage() {
   const [classes, setClasses] = useState<Classe[]>([]);

@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { DataTable } from "../../components/ui/DataTable";
-import { Modal } from "../../components/ui/Modal";
+import { DataTable } from "@/components/ui/DataTable";
+import { Modal } from "@/components/ui/Modal";
 import {
   getTenants,
   toggleTenant,
-} from "../../api/tenants";
+} from "@/api/tenants";
 import TenantForm from "./TenantForm";
-import type { Tenant } from "../../api/tenants";
+import type { Tenant } from "@/api/tenants";
 
 export default function TenantsPage() {
   const [tenants, setTenants] = useState<Tenant[]>([]);

@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { DataTable } from "../../components/ui/DataTable";
-import { getClasses } from "../../services/classes.api";
-import type { Classe } from "../../services/classes.api";
-import { getAnnees } from "../../services/annees.api";
-import type { AnneeScolaire } from "../../services/annees.api";
-import { getBaremes } from "../../services/baremes.api";
-import type { Bareme } from "../../services/baremes.api";
-import BaremeCreateModal from "../../features/tenants/baremes/BaremeCreateModal";
+import { DataTable } from "@/components/ui/DataTable";
+import { getClasses } from "@/services/classes.api";
+import type { Classe } from "@/services/classes.api";
+import { getAnnees } from "@/services/annees.api";
+import type { AnneeScolaire } from "@/services/annees.api";
+import { getBaremes } from "@/services/baremes.api";
+import type { Bareme } from "@/services/baremes.api";
+import BaremeCreateModal from "@/features/tenants/baremes/BaremeCreateModal";
 
 export default function AffectationsPage() {
   const [classes, setClasses] = useState<Classe[]>([]);

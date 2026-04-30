@@ -1,11 +1,11 @@
 // src/features/saas/tenants/TenantEditModal.tsx
 
 import { useEffect, useState } from "react";
-import type { Tenant } from "../../../api/tenants";
-import { updateTenant } from "../../../services/tenant.api";
+import type { Tenant } from "@/api/tenants";
+import { updateTenant } from "@/services/tenant.api";
 
-import { getAcademies } from "../../../api/academies";
-import { getInspections } from "../../../api/inspections";
+import { getAcademies } from "@/api/academies";
+import { getInspections } from "@/api/inspections";
 
 interface Props {
   tenant: Tenant;

@@ -1,9 +1,9 @@
 // src/pages/enseignant/NoteEditModal.tsx
 
 import { useState } from "react";
-import { saveNote } from "../../api/enseignant";
-import type { Eleve } from "../../types/eleve";
-import type { Composante } from "../../types/composante";
+import { saveNote } from "@/api/enseignant";
+import type { Eleve } from "@/types/eleve";
+import type { Composante } from "@/types/composante";
 
 export default function NoteEditModal({
   eleve,

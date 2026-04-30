@@ -1,8 +1,8 @@
 // src/features/saas/trimestres/TrimestreCreateModal.tsx
 
 import { useEffect, useState } from "react";
-import { createTrimestre } from "../../../api/trimestre";
-import { getAnnees } from "../../../api/annees";
+import { createTrimestre } from "@/api/trimestre";
+import { getAnnees } from "@/api/annees";
 
 interface Props {
   numerosDisponibles: number[];

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Modal } from "../ui/Modal";
-import { createMatiere } from "../../api/matieres";
+import { createMatiere } from "@/api/matieres";
 
 interface Props {
   open: boolean;

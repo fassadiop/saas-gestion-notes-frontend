@@ -6,11 +6,11 @@ import {
   createClasse,
   updateClasse,
   deleteClasse,
-} from "../../api/classes";
-import { getAnnees } from "../../api/annees";
-import type { Classe } from "../../api/classes";
-import type { AnneeScolaire } from "../../api/annees";
-import { DataTable } from "../../components/ui/DataTable";
+} from "@/api/classes";
+import { getAnnees } from "@/api/annees";
+import type { Classe } from "@/api/classes";
+import type { AnneeScolaire } from "@/api/annees";
+import { DataTable } from "@/components/ui/DataTable";
 import type { ColumnDef } from "@tanstack/react-table";
 
 export default function ClassesPage() {

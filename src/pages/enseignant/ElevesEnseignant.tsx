@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { getElevesByClasse } from "../../api/enseignant";
+import { getElevesByClasse } from "@/api/enseignant";
 import { Link, useParams } from "react-router-dom";
-import type { Eleve } from "../../api/enseignant";
+import type { Eleve } from "@/api/enseignant";
 
 export default function ElevesEnseignant() {
   const [eleves, setEleves] = useState<Eleve[]>([]);

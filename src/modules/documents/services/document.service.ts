@@ -1,5 +1,5 @@
-import api from "../../../api/axios";
-import axios from "../../../api/axios";
+import api from "@/api/axios";
+import axios from "@/api/axios";
 
 export const getDocuments = (params?: any) => {
   return axios.get("/documents-eleves/", { params });

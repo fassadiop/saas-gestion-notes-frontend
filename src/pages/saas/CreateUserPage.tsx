@@ -1,7 +1,7 @@
 // src/pages/saas/CreateUserPage.tsx
 
 import { useState } from "react";
-import api from "../../api/axios";
+import api from "@/api/axios";
 import UserForm from "./components/forms/UserForm";
 import UserScopeForm from "./components/forms/UserScopeForm";
 

@@ -7,12 +7,12 @@ import {
   getMatieres,
   deleteMatiere,
   type Matiere,
-} from "../../api/matieres";
+} from "@/api/matieres";
 
-import { DataTable } from "../../components/ui/DataTable";
-import ComposantesModal from "../../components/academique/ComposantesModal";
-import MatiereFormModal from "../../components/academique/MatiereFormModal";
-import BaremeModal from "../../components/academique/BaremeModal";
+import { DataTable } from "@/components/ui/DataTable";
+import ComposantesModal from "@/components/academique/ComposantesModal";
+import MatiereFormModal from "@/components/academique/MatiereFormModal";
+import BaremeModal from "@/components/academique/BaremeModal";
 
 export default function MatieresPage() {
   const [matieres, setMatieres] =

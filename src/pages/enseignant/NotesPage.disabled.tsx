@@ -1,16 +1,16 @@
 // src/pages/enseignant/NotesPage.tsx
 
 import { useEffect, useState } from "react";
-import { DataTable } from "../../components/ui/DataTable";
-import { getClasses } from "../../services/classes.api";
-import type { Classe } from "../../services/classes.api";
-import { getMatieres } from "../../services/matieres.api";
-import type { Matiere } from "../../services/matieres.api";
+import { DataTable } from "@/components/ui/DataTable";
+import { getClasses } from "@/services/classes.api";
+import type { Classe } from "@/services/classes.api";
+import { getMatieres } from "@/services/matieres.api";
+import type { Matiere } from "@/services/matieres.api";
 import {
   getTrimestres,
   getComposantesBarmees,
-} from "../../services/enseignant.api";
-import type { Composante } from "../../services/enseignant.api";
+} from "@/services/enseignant.api";
+import type { Composante } from "@/services/enseignant.api";
 import NoteEditModal from "./NoteEditModal";
 
 export interface Eleve {

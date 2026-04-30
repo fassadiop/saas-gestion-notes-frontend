@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import api from "../../api/axios";
+import api from "@/api/axios";
 import DataTable from "./components/datatable/DataTable";
 import UserModal from "./components/forms/UserModal";
 

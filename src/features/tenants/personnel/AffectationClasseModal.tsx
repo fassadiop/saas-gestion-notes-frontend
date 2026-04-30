@@ -3,10 +3,10 @@ import {
   getAffectations,
   addAffectation,
   deleteAffectation,
-} from "../../../api/affectations";
-import { getClasses } from "../../../api/classes";
-import type { Personnel } from "../../../api/personnel";
-import { useAnnee } from "../../../context/AnneeContext";
+} from "@/api/affectations";
+import { getClasses } from "@/api/classes";
+import type { Personnel } from "@/api/personnel";
+import { useAnnee } from "@/context/AnneeContext";
 
 interface Classe {
   id: number;

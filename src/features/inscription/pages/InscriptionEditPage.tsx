@@ -3,7 +3,7 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import InscriptionForm from "../components/InscriptionForm";
-import api from "../../../api/axios";
+import api from "@/api/axios";
 
 export default function InscriptionEditPage() {
   const { id } = useParams();

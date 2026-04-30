@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getRegions, getDepartements } from "../../../../api/localisationService";
+import { getRegions, getDepartements } from "@/api/localisationService";
 
 export default function StepLocalisation({ form, next, prev }: any) {
   const {

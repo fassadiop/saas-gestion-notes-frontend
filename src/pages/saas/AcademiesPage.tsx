@@ -1,17 +1,17 @@
 // src/pages/saas/AcademiesPage.tsx
 
 import { useEffect, useState } from "react";
-import { DataTable } from "../../components/ui/DataTable";
+import { DataTable } from "@/components/ui/DataTable";
 import type { ColumnDef } from "@tanstack/react-table";
 
 import {
   getAcademies,
   type Academie,
-} from "../../api/academies";
+} from "@/api/academies";
 
-import AcademieCreateModal from "../../features/saas/academies/AcademieCreateModal";
-import AcademieEditModal from "../../features/saas/academies/AcademieEditModal";
-import AcademieActions from "../../features/saas/academies/AcademieActions";
+import AcademieCreateModal from "@/features/saas/academies/AcademieCreateModal";
+import AcademieEditModal from "@/features/saas/academies/AcademieEditModal";
+import AcademieActions from "@/features/saas/academies/AcademieActions";
 
 export default function AcademiesPage() {
   const [data, setData] = useState<Academie[]>([]);

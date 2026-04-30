@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { getBulletins } from "../../api/directeur";
-import { DataTable } from "../../components/ui/DataTable";
+import { getBulletins } from "@/api/directeur";
+import { DataTable } from "@/components/ui/DataTable";
 import BulletinActions from "../directeur/BulletinActions";
-import type { Bulletin } from "../../api/directeur";
+import type { Bulletin } from "@/api/directeur";
 
 export default function BulletinsPage() {
   const [bulletins, setBulletins] = useState<Bulletin[]>([]);

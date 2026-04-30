@@ -1,13 +1,13 @@
 // src/pages/admin/ParametresEcole.tsx
 
 import { useEffect, useState } from "react";
-import api from "../../api/axios";
+import api from "@/api/axios";
 import {
   getAppreciations,
   createAppreciation,
   deleteAppreciation,
-} from "../../api/appreciations";
-import { APPRECIATION_OPTIONS } from "../../constants/appreciations";
+} from "@/api/appreciations";
+import { APPRECIATION_OPTIONS } from "@/constants/appreciations";
 
 export default function ParametresEcole() {
   const [current, setCurrent] = useState<string | null>(null);

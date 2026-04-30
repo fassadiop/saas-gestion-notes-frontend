@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { getEleves } from "../../api/eleves";
-import { getClasses } from "../../api/classes";
-import { createParent } from "../../api/parent";
-import { getAnnees } from "../../api/annees";
+import { getEleves } from "@/api/eleves";
+import { getClasses } from "@/api/classes";
+import { createParent } from "@/api/parent";
+import { getAnnees } from "@/api/annees";
 
 export default function CreateParentPage() {
   const [classes, setClasses] = useState<any[]>([]);

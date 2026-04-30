@@ -1,7 +1,7 @@
 // src/pages/parent/ParentDashboardPage.tsx
 
 import { useEffect, useState } from "react";
-import { getParentDashboard } from "../../../../../api/parent";
+import { getParentDashboard } from "@/api/parent";
 
 export default function ParentDashboardPage() {
   const [data, setData] = useState<any[]>([]);

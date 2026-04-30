@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { createBareme } from "../../../services/baremes.api";
-import { getMatieres } from "../../../services/matieres.api";
-import { getComposantes } from "../../../services/composantes.api";
+import { createBareme } from "@/services/baremes.api";
+import { getMatieres } from "@/services/matieres.api";
+import { getComposantes } from "@/services/composantes.api";
 
 interface Matiere {
   id: number;

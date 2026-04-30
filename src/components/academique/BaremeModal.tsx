@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Modal } from "../ui/Modal";
-import { createBareme } from "../../api/baremes";
-import { getClasses } from "../../api/classes";
-import { getAnnees } from "../../api/annees";
+import { createBareme } from "@/api/baremes";
+import { getClasses } from "@/api/classes";
+import { getAnnees } from "@/api/annees";
 
 interface Props {
   open: boolean;

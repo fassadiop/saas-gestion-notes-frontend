@@ -1,8 +1,8 @@
 // src/features/saas/inspections/InspectionCreateModal.tsx
 
 import { useEffect, useState } from "react";
-import { createInspection } from "../../../api/inspections";
-import { getAcademies } from "../../../api/academies";
+import { createInspection } from "@/api/inspections";
+import { getAcademies } from "@/api/academies";
 
 export default function InspectionCreateModal({ onClose, onCreated }: any) {
   const [form, setForm] = useState({

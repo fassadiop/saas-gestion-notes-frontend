@@ -1,7 +1,7 @@
 // src/pages/directeur/DirecteurDashboard.tsx
 
 import { useEffect, useState, useMemo } from "react";
-import api from "../../api/axios";
+import api from "@/api/axios";
 import { TrendingUp, Users, FileText, Percent } from "lucide-react";
 import {
   BarChart,

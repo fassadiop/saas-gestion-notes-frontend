@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { createTenant, updateTenant } from "../../api/tenants";
-import type { Tenant } from "../../api/tenants";
+import { createTenant, updateTenant } from "@/api/tenants";
+import type { Tenant } from "@/api/tenants";
 
 interface Props {
   tenant?: Tenant;

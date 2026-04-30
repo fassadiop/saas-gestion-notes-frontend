@@ -1,6 +1,6 @@
 import { NavLink, Outlet, useNavigate, useLocation } from "react-router-dom";
-import { useAuth } from "../auth/AuthContext";
-import { menusByRole } from "../rbac/menu";
+import { useAuth } from "@/auth/AuthContext";
+import { menusByRole } from "@/rbac/menu";
 import { LogOut } from "lucide-react";
 
 export default function SaasLayout() {

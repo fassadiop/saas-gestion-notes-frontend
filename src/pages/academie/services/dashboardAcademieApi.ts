@@ -1,4 +1,4 @@
-import api from "../../../api/axios";
+import api from "@/api/axios";
 
 export const fetchDashboardAcademie = async () => {
   const res = await api.get("/dashboard/academie/");

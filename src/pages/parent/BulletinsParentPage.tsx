@@ -5,7 +5,7 @@ import {
   getParentBulletins,
   downloadBulletinPdf,
   type BulletinParent,
-} from "../../api/parent";
+} from "@/api/parent";
 
 export default function BulletinsParentPage() {
   const [bulletins, setBulletins] = useState<BulletinParent[]>([]);

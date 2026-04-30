@@ -1,11 +1,11 @@
 // src/pages/saas/TrimestresPage.tsx
 
 import { useEffect, useState } from "react";
-import { DataTable } from "../../components/ui/DataTable";
-import TrimestreActions from "../../features/saas/trimestres/TrimestreActions";
-import TrimestreCreateModal from "../../features/saas/trimestres/TrimestreCreateModal";
-import TrimestreEditModal from "../../features/saas/trimestres/TrimestreEditModal";
-import { getTrimestres } from "../../api/trimestre";
+import { DataTable } from "@/components/ui/DataTable";
+import TrimestreActions from "@/features/saas/trimestres/TrimestreActions";
+import TrimestreCreateModal from "@/features/saas/trimestres/TrimestreCreateModal";
+import TrimestreEditModal from "@/features/saas/trimestres/TrimestreEditModal";
+import { getTrimestres } from "@/api/trimestre";
 
 export default function TrimestresPage() {
   const [data, setData] = useState([]);

@@ -3,8 +3,8 @@
 import {
   activateTenant,
   deactivateTenant,
-} from "../../../services/tenant.api";
-import type { Tenant } from "../../../api/tenants";
+} from "@/services/tenant.api";
+import type { Tenant } from "@/api/tenants";
 
 interface Props {
   tenant: Tenant;

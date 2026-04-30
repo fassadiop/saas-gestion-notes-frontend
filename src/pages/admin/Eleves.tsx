@@ -5,11 +5,11 @@ import {
   createEleve,
   updateEleve,
   deleteEleve,
-} from "../../api/eleves";
-import { getClasses } from "../../api/classes";
-import type { Eleve } from "../../api/eleves";
-import type { Classe } from "../../api/classes";
-import { useAnnee } from "../../context/AnneeContext";
+} from "@/api/eleves";
+import { getClasses } from "@/api/classes";
+import type { Eleve } from "@/api/eleves";
+import type { Classe } from "@/api/classes";
+import { useAnnee } from "@/context/AnneeContext";
 
 export default function ElevesPage() {
   // ---------------- STATE ----------------

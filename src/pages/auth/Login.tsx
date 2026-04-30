@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { loginApi } from "../../api/auth";
-import { useAuth } from "../../auth/AuthContext";
-import { roleRedirect } from "../../auth/roleRedirect";
+import { loginApi } from "@/api/auth";
+import { useAuth } from "@/auth/AuthContext";
+import { roleRedirect } from "@/auth/roleRedirect";
 
-import logo from "../../assets/images/logo.png";
+import logo from "@/assets/images/logo.png";
 
 export default function Login() {
   const [username, setUsername] = useState("");

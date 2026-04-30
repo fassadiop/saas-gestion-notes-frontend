@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getDocuments } from "../services/document.service";
-import { getParentBulletins } from "../../../api/parent";
+import { getParentBulletins } from "@/api/parent";
 
 import DocumentTable from "../components/DocumentTable";
 import UploadDocumentModal from "../components/UploadDocumentModal";

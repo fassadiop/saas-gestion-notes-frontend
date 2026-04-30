@@ -7,8 +7,8 @@ import {
   useState,
 } from "react";
 import { useNavigate } from "react-router-dom";
-import type { User } from "../types/user";
-import api from "../api/axios";
+import type { User } from "@/types/user";
+import api from "@/api/axios";
 import { roleRedirect } from "./roleRedirect";
 import { useLocation } from "react-router-dom";
 

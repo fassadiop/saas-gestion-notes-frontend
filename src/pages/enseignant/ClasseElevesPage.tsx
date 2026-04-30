@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { DataTable } from "../../components/ui/DataTable";
-import { getElevesByClasse } from "../../api/enseignant";
-import type { Eleve } from "../../api/enseignant";
+import { DataTable } from "@/components/ui/DataTable";
+import { getElevesByClasse } from "@/api/enseignant";
+import type { Eleve } from "@/api/enseignant";
 import type { ColumnDef } from "@tanstack/react-table";
 
 export default function ClasseElevesPage() {

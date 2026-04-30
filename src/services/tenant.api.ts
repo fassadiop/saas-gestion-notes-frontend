@@ -1,6 +1,6 @@
 // src/services/tenant.api.ts
-import api from "../api/axios";
-import type { Tenant } from "../api/tenants";
+import api from "@/api/axios";
+import type { Tenant } from "@/api/tenants";
 
 export const getTenants = async (): Promise<Tenant[]> => {
   const res = await api.get<Tenant[]>("/tenants/");

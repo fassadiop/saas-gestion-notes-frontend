@@ -3,8 +3,8 @@
 import {
   activatePersonnel,
   deactivatePersonnel,
-} from "../../../services/personnel.api";
-import type { Personnel } from "../../../services/personnel.api";
+} from "@/services/personnel.api";
+import type { Personnel } from "@/services/personnel.api";
 
 interface Props {
   personnel: Personnel;

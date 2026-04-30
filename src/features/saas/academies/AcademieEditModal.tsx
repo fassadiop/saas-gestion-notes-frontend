@@ -1,8 +1,8 @@
 // src/features/saas/academies/AcademieEditModal.tsx
 
 import { useState } from "react";
-import { updateAcademie } from "../../../api/academies";
-import type { Academie } from "../../../api/academies";
+import { updateAcademie } from "@/api/academies";
+import type { Academie } from "@/api/academies";
 
 export default function AcademieEditModal({
   academie,

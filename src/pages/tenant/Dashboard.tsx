@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import {
   getTenantDashboard,
   type TenantDashboardStats,
-} from "../../services/tenantDashboard.api";
+} from "@/services/tenantDashboard.api";
 
 export default function AdminTenantDashboard() {
   const [stats, setStats] = useState<TenantDashboardStats | null>(null);

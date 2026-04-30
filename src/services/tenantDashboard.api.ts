@@ -1,4 +1,4 @@
-import api from "../api/axios";
+import api from "@/api/axios";
 
 export interface TenantDashboardStats {
   enseignants: number;

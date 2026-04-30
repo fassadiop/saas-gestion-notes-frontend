@@ -1,14 +1,14 @@
 // src/pages/saas/AdminTenantList.tsx
 
 import { useEffect, useState } from "react";
-import { DataTable } from "../../components/ui/DataTable";
+import { DataTable } from "@/components/ui/DataTable";
 import {
   type AdminTenant,
-} from "../../services/adminTenant.api";
-import AdminTenantActions from "../../features/saas/adminTenants/AdminTenantActions";
-import AdminTenantEditModal from "../../features/saas/adminTenants/AdminTenantEditModal";
-import AdminTenantCreateModal from "../../features/saas/adminTenants/AdminTenantCreateModal";
-import api from "../../api/axios";
+} from "@/services/adminTenant.api";
+import AdminTenantActions from "@/features/saas/adminTenants/AdminTenantActions";
+import AdminTenantEditModal from "@/features/saas/adminTenants/AdminTenantEditModal";
+import AdminTenantCreateModal from "@/features/saas/adminTenants/AdminTenantCreateModal";
+import api from "@/api/axios";
 
 export default function AdminTenantList() {
   const [admins, setAdmins] = useState<AdminTenant[]>([]);

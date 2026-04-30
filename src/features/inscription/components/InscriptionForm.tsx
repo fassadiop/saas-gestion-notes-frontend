@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { inscriptionSchema } from "./shema/inscriptionSchema";
-import { createInscription } from "../../../api/inscriptionService";
+import { createInscription } from "@/api/inscriptionService";
 
 import StepEleve from "./steps/StepEleve";
 import StepLocalisation from "./steps/StepLocalisation";

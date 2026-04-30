@@ -1,7 +1,7 @@
 // src/features/saas/academies/AcademieActions.tsx
 
-import { deleteAcademie, updateAcademie } from "../../../api/academies";
-import type { Academie } from "../../../api/academies";
+import { deleteAcademie, updateAcademie } from "@/api/academies";
+import type { Academie } from "@/api/academies";
 
 export default function AcademieActions({
   academie,

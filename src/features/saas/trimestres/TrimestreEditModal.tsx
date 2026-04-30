@@ -1,8 +1,8 @@
 // src/features/saas/trimestres/TrimestreEditModal.tsx
 
 import { useEffect, useState } from "react";
-import { updateTrimestre } from "../../../api/trimestre";
-import { getAnnees } from "../../../api/annees";
+import { updateTrimestre } from "@/api/trimestre";
+import { getAnnees } from "@/api/annees";
 
 export default function TrimestreEditModal({
   trimestre,

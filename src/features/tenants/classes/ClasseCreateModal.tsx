@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { createClasse } from "../../../services/classes.api";
-import { getAnnees } from "../../../services/annees.api";
+import { createClasse } from "@/services/classes.api";
+import { getAnnees } from "@/services/annees.api";
 
 interface AnneeScolaire {
   id: number;

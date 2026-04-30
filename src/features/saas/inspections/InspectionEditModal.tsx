@@ -1,8 +1,8 @@
 // src/features/saas/inspections/InspectionEditModal.tsx
 
 import { useEffect, useState } from "react";
-import { updateInspection } from "../../../api/inspections";
-import { getAcademies } from "../../../api/academies";
+import { updateInspection } from "@/api/inspections";
+import { getAcademies } from "@/api/academies";
 
 export default function InspectionEditModal({
   inspection,

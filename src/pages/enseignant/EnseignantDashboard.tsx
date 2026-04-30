@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { getDashboardEnseignant } from "../../api/enseignant";
+import { getDashboardEnseignant } from "@/api/enseignant";
 import { classeColumns } from "./columns";
-import { DataTable } from "../../components/ui/DataTable";
+import { DataTable } from "@/components/ui/DataTable";
 
 export default function EnseignantDashboard() {
   const [classes, setClasses] = useState<any[]>([]);

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getClasses, getAnneeActive } from "../../../../api/scolarite";
+import { getClasses, getAnneeActive } from "@/api/scolarite";
 
 export default function StepScolarite({ form, next, prev }: any) {
   const {

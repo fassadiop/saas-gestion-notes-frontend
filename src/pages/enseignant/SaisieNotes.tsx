@@ -7,16 +7,16 @@ import {
   getNotesEleve,
   saveNote,
   getEleve,
-} from "../../api/enseignant";
+} from "@/api/enseignant";
 import type {
   ComposanteNote,
   Trimestre,
   NoteDirecte,
-} from "../../api/enseignant";
+} from "@/api/enseignant";
 import {
   validerBulletinEnseignant,
   exporterBulletinPdf,
-} from "../../api/bulletins";
+} from "@/api/bulletins";
 
 type Statut =
   | "BROUILLON"

@@ -2,7 +2,7 @@
 
 import type { ColumnDef } from "@tanstack/react-table";
 import { Link } from "react-router-dom";
-import type { Classe } from "../../api/enseignant";
+import type { Classe } from "@/api/enseignant";
 
 export const classeColumns: ColumnDef<Classe>[] = [
   {

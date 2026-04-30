@@ -1,7 +1,7 @@
 // src/auth/roleRedirect.ts
 
-import { Roles } from "../rbac/roles";
-import type { Role } from "../types/user";
+import { Roles } from "@/rbac/roles";
+import type { Role } from "@/types/user";
 
 interface RoleRedirectParams {
   role: Role;

@@ -1,15 +1,15 @@
 // src/pages/tenant/PersonnelPage.tsx
 
 import { useEffect, useState } from "react";
-import { DataTable } from "../../components/ui/DataTable";
+import { DataTable } from "@/components/ui/DataTable";
 import {
   getPersonnel,
   createPersonnel,
-} from "../../api/personnel";
-import type { Personnel } from "../../api/personnel";
-import PersonnelEditModal from "../../features/tenants/personnel/PersonnelEditModal";
-import AffectationClasseModal from "../../features/tenants/personnel/AffectationClasseModal";
-import { useAuth } from "../../auth/AuthContext";
+} from "@/api/personnel";
+import type { Personnel } from "@/api/personnel";
+import PersonnelEditModal from "@/features/tenants/personnel/PersonnelEditModal";
+import AffectationClasseModal from "@/features/tenants/personnel/AffectationClasseModal";
+import { useAuth } from "@/auth/AuthContext";
 
 export default function PersonnelPage() {
   const [personnel, setPersonnel] = useState<Personnel[]>([]);

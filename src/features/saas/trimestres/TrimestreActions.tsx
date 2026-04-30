@@ -1,6 +1,6 @@
 // src/features/saas/trimestres/TrimestreActions.tsx
 
-import { activerTrimestre, cloturerTrimestre, deleteTrimestre } from "../../../api/trimestre";
+import { activerTrimestre, cloturerTrimestre, deleteTrimestre } from "@/api/trimestre";
 
 export default function TrimestreActions({
   trimestre,

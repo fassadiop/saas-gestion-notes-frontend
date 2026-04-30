@@ -1,5 +1,5 @@
 import api from "./axios";
-import type { Role } from "../types/user";
+import type { Role } from "@/types/user";
 
 export interface AuthUser {
   id: number;

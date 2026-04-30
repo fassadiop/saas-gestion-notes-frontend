@@ -1,6 +1,6 @@
 // src/features/saas/inspections/InspectionActions.tsx
 
-import { deleteInspection } from "../../../api/inspections";
+import { deleteInspection } from "@/api/inspections";
 
 export default function InspectionActions({
   inspection,

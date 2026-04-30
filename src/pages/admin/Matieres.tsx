@@ -4,8 +4,8 @@ import {
   createMatiere,
   getComposantes,
   createComposante,
-} from "../../api/matieres";
-import type { Matiere, Composante } from "../../api/matieres";
+} from "@/api/matieres";
+import type { Matiere, Composante } from "@/api/matieres";
 
 export default function MatieresPage() {
   const [matieres, setMatieres] = useState<Matiere[]>([]);

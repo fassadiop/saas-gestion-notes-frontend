@@ -1,7 +1,7 @@
 // features/saas/academies/AcademieCreateModal.tsx
 
 import { useState } from "react";
-import { createAcademie } from "../../../api/academies";
+import { createAcademie } from "@/api/academies";
 
 export default function AcademieCreateModal({ onClose, onCreated }: any) {
   const [form, setForm] = useState({

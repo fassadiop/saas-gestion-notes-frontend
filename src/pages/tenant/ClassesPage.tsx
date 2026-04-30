@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { DataTable } from "../../components/ui/DataTable";
+import { DataTable } from "@/components/ui/DataTable";
 import {
   getClasses,
   type Classe,
-} from "../../services/classes.api";
+} from "@/services/classes.api";
 import ClasseActions from "./classes/ClasseActions";
-import ClasseCreateModal from "../../features/tenants/classes/ClasseCreateModal";
+import ClasseCreateModal from "@/features/tenants/classes/ClasseCreateModal";
 
 export default function ClassesPage() {
   const [items, setItems] = useState<Classe[]>([]);

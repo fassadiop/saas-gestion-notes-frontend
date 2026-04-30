@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { getAnnees, createAnnee, setActiveAnnee, setInactiveAnnee } from "../../api/annees";
-import type { AnneeScolaire } from "../../api/annees";
+import { getAnnees, createAnnee, setActiveAnnee, setInactiveAnnee } from "@/api/annees";
+import type { AnneeScolaire } from "@/api/annees";
 
 const REGEX_LIBELLE = /^\d{4}-\d{4}$/;
 

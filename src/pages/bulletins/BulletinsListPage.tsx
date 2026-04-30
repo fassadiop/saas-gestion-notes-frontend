@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
-import { DataTable } from "../../components/ui/DataTable";
-import { useAuth } from "../../auth/AuthContext";
+import { DataTable } from "@/components/ui/DataTable";
+import { useAuth } from "@/auth/AuthContext";
 import {
   getBulletins,
   type Bulletin,
   validerEnseignant,
   validerDirecteur,
   exportBulletinPdf,
-} from "../../services/bulletins.api";
+} from "@/services/bulletins.api";
 
 
 export default function BulletinsListPage() {

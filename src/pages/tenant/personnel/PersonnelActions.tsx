@@ -2,7 +2,7 @@ import {
   activatePersonnel,
   deactivatePersonnel,
   type Personnel,
-} from "../../../services/personnel.api";
+} from "@/services/personnel.api";
 
 interface Props {
   user: Personnel;

@@ -2,7 +2,7 @@ import { useState } from "react";
 import {
   createPersonnel,
   type CreatePersonnelPayload,
-} from "../../../services/personnel.api";
+} from "@/services/personnel.api";
 
 interface Props {
   onClose: () => void;

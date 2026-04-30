@@ -2,7 +2,7 @@ import {
   activateAdminTenant,
   deactivateAdminTenant,
   type AdminTenant,
-} from "../../../services/adminTenant.api";
+} from "@/services/adminTenant.api";
 
 interface Props {
   admin: AdminTenant;

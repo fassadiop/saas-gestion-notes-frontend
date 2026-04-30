@@ -1,13 +1,13 @@
 // src/pages/tenant/PersonnelPage.tsx
 
 import { useEffect, useState } from "react";
-import { DataTable } from "../../components/ui/DataTable";
+import { DataTable } from "@/components/ui/DataTable";
 import {
   getPersonnel,
   type Personnel,
-} from "../../services/personnel.api";
+} from "@/services/personnel.api";
 import PersonnelActions from "./personnel/PersonnelActions";
-import PersonnelCreateModal from "../../features/tenants/personnel/PersonnelCreateModal";
+import PersonnelCreateModal from "@/features/tenants/personnel/PersonnelCreateModal";
 
 export default function PersonnelPage() {
   const [items, setItems] = useState<Personnel[]>([]);

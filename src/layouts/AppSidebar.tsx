@@ -1,4 +1,4 @@
-import logo from "../assets/images/logo.png";
+import logo from "@/assets/images/logo.png";
 import { COLORS } from "./theme/colors";
 import { NavLink } from "react-router-dom";
 
