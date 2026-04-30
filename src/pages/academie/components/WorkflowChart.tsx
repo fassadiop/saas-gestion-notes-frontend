@@ -11,7 +11,7 @@ const WorkflowChart = ({ data }: any) => {
     value: w.total,
   }));
 
-  const cells = chartData.map((item: any, index: number) => (
+  const cells = chartData.map((index: number) => (
     <Cell key={index} fill={COLORS[index % COLORS.length]} />
   ));
 

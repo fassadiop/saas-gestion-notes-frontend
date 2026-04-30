@@ -26,6 +26,7 @@ export default function AdminTenantForm({ tenants, onSuccess }: Props) {
       await createAdminTenant({
         username,
         email,
+        role: "ADMIN_TENANT",
         password,
         tenant: tenantId as number,
       });

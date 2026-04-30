@@ -35,9 +35,15 @@ export default function BaremeModal({
 
   useEffect(() => {
     if (!open) return;
-    getClasses().then(setClasses);
+
     getAnnees().then(setAnnees);
   }, [open]);
+
+  useEffect(() => {
+    if (!form.annee) return;
+
+    getClasses(Number(form.annee)).then(setClasses);
+  }, [form.annee]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -97,7 +103,7 @@ export default function BaremeModal({
           className="border p-2 rounded w-full"
           value={form.annee}
           onChange={(e) =>
-            setForm({ ...form, annee: e.target.value })
+            setForm({ ...form, annee: e.target.value, classe: "" })
           }
           required
         >

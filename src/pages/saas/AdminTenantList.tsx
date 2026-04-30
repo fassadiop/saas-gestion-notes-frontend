@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { DataTable } from "../../components/ui/DataTable";
 import {
-  getAdminTenants,
   type AdminTenant,
 } from "../../services/adminTenant.api";
 import AdminTenantActions from "../../features/saas/adminTenants/AdminTenantActions";

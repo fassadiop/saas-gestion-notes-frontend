@@ -18,7 +18,7 @@ export default function TenantActions({
   onUpdated,
 }: Props) {
   const toggleStatus = async () => {
-    if (tenant.is_active) {
+    if (tenant.actif) {
       await deactivateTenant(tenant.id);
     } else {
       await activateTenant(tenant.id);
@@ -37,11 +37,11 @@ export default function TenantActions({
 
       <button
         className={`px-2 py-1 text-sm rounded text-white ${
-          tenant.is_active ? "bg-red-600" : "bg-green-600"
+          tenant.actif ? "bg-red-600" : "bg-green-600"
         }`}
         onClick={toggleStatus}
       >
-        {tenant.is_active ? "Désactiver" : "Activer"}
+        {tenant.actif ? "Désactiver" : "Activer"}
       </button>
     </div>
   );

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { DataTable } from "../../components/ui/DataTable";
-import { getTenants } from "../../services/tenant.api";
 import TenantActions from "../../features/saas/tenants/TenantActions";
 import TenantEditModal from "../../features/saas/tenants/TenantEditModal";
 import type { ColumnDef } from "@tanstack/react-table";

@@ -14,7 +14,10 @@ export default function TenantCreate() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    await createTenant(form);
+    await createTenant({
+      ...form,
+      type: "PUBLIC",
+    });
     navigate("/saas/tenants");
   };
 

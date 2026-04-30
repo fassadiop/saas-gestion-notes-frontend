@@ -44,12 +44,17 @@ export default function AdminTenantsPage() {
         loading={loading}
         data={rows}
         columns={[
-          { header: "Username", accessor: (r) => r.username },
-          { header: "Email", accessor: (r) => r.email },
+          { header: "Username", accessorKey: "username" },
+          { header: "Email", accessorKey: "email" },
           {
             header: "Établissement",
-            accessor: (r) =>
-              tenants.find((t) => t.id === r.tenant)?.nom || "-",
+            cell: ({ row }) => {
+              const r = row.original;
+
+              return (
+                tenants.find((t) => t.id === r.tenant)?.nom || "-"
+              );
+            },
           },
         ]}
       />

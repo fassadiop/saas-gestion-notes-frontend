@@ -193,7 +193,7 @@ function Card({ title, children }: any) {
   );
 }
 
-function KpiCard({ label, value, color = "blue" }: any) {
+function KpiCard({ label, value }: any) {
   return (
     <div className="bg-gradient-to-br from-white to-gray-50 p-4 rounded-xl border shadow-sm">
       <p className="text-xs text-gray-500">{label}</p>

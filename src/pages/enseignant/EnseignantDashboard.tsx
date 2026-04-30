@@ -9,7 +9,7 @@ export default function EnseignantDashboard() {
 
   useEffect(() => {
     getDashboardEnseignant()
-      .then((res) => setClasses(res.classes))
+      .then((res) => setClasses((res as any).classes))
       .finally(() => setLoading(false));
   }, []);
 

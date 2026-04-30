@@ -214,13 +214,13 @@ export default function EnseignantDashboard() {
       🟠 À surveiller
     </h3>
 
-    {dashboard?.a_surveiller?.length === 0 && (
+    {(dashboard as any)?.a_surveiller?.length === 0 && (
       <p className="text-sm text-gray-500">
         Aucun élève à surveiller
       </p>
     )}
 
-    {dashboard?.a_surveiller?.map((e: any) => (
+    {(dashboard as any)?.a_surveiller?.map((e: any) => (
       <div key={e.eleve_id} className="flex justify-between text-sm py-1">
         <span>
           {e.eleve__prenom} {e.eleve__nom}
@@ -238,13 +238,13 @@ export default function EnseignantDashboard() {
       ⚫ Élèves sans notes
     </h3>
 
-    {dashboard?.sans_notes?.length === 0 && (
+    {(dashboard as any)?.sans_notes?.length === 0 && (
       <p className="text-sm text-gray-500">
         Tous les élèves ont des notes
       </p>
     )}
 
-    {dashboard?.sans_notes?.map((e: any, i: number) => (
+    {(dashboard as any)?.sans_notes?.map((e: any, i: number) => (
       <div key={i} className="text-sm py-1">
         {e.prenom} {e.nom}
       </div>

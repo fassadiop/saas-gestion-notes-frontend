@@ -20,7 +20,7 @@ export default function TenantForm({ tenant, onSuccess }: Props) {
       setNom(tenant.nom);
       setCode(tenant.code);
       setLocalisation(tenant.localisation || "");
-      setActif(tenant.is_active);
+      setActif(tenant.actif);
     }
   }, [tenant]);
 
@@ -43,6 +43,7 @@ export default function TenantForm({ tenant, onSuccess }: Props) {
           nom,
           code,
           localisation,
+          type: "PUBLIC",
         });
       }
       onSuccess();

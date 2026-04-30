@@ -44,12 +44,13 @@ export default function TenantsPage() {
         loading={loading}
         data={tenants}
         columns={[
-          { header: "Nom", accessor: (t) => t.nom },
-          { header: "Code", accessor: (t) => t.code },
+          { header: "Nom", accessorKey: "nom"},
+          { header: "Code", accessorKey: "code" },
           {
             header: "Statut",
-            accessor: (t) =>
-              t.actif ? (
+            accessorKey: "actif",
+            cell: ({ row }) =>
+              row.original.actif ? (
                 <span className="text-emerald-600">Actif</span>
               ) : (
                 <span className="text-red-600">Inactif</span>
@@ -57,28 +58,33 @@ export default function TenantsPage() {
           },
           {
             header: "Actions",
-            accessor: (t) => (
-              <div className="flex gap-3">
-                <button
-                  className="text-blue-600 text-sm"
-                  onClick={() => {
-                    setEditing(t);
-                    setOpen(true);
-                  }}
-                >
-                  Modifier
-                </button>
-                <button
-                  className="text-sm text-slate-600"
-                  onClick={async () => {
-                    await toggleTenant(t);
-                    load();
-                  }}
-                >
-                  {t.actif ? "Désactiver" : "Activer"}
-                </button>
-              </div>
-            ),
+            cell: ({ row }) => {
+              const t = row.original;
+
+              return (
+                <div className="flex gap-3">
+                  <button
+                    className="text-blue-600 text-sm"
+                    onClick={() => {
+                      setEditing(t);
+                      setOpen(true);
+                    }}
+                  >
+                    Modifier
+                  </button>
+
+                  <button
+                    className="text-sm text-slate-600"
+                    onClick={async () => {
+                      await toggleTenant(t);
+                      load();
+                    }}
+                  >
+                    {t.actif ? "Désactiver" : "Activer"}
+                  </button>
+                </div>
+              );
+            },
           },
         ]}
       />

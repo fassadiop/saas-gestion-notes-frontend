@@ -2,11 +2,14 @@ import { useEffect, useState } from "react";
 import { getEleves } from "../../api/eleves";
 import { getClasses } from "../../api/classes";
 import { createParent } from "../../api/parent";
+import { getAnnees } from "../../api/annees";
 
 export default function CreateParentPage() {
   const [classes, setClasses] = useState<any[]>([]);
   const [classeId, setClasseId] = useState<number | null>(null);
   const [eleves, setEleves] = useState<any[]>([]);
+  const [anneeId, setAnneeId] = useState<number | null>(null);
+  const [annees, setAnnees] = useState<any[]>([]);
 
   const [form, setForm] = useState({
     prenom: "",
@@ -16,12 +19,17 @@ export default function CreateParentPage() {
     eleves: [] as number[],
   });
 
+  useEffect(() => {
+    getAnnees().then(setAnnees);
+  }, []);
+
   /* =========================
      Chargement des classes
   ========================= */
   useEffect(() => {
-    getClasses().then(setClasses);
-  }, []);
+    if (!anneeId) return;
+    getClasses(anneeId).then(setClasses);
+  }, [anneeId]);
 
   /* =========================
      Chargement des élèves
@@ -46,7 +54,15 @@ export default function CreateParentPage() {
       return;
     }
 
-    await createParent(form);
+    await createParent({
+      ...form,
+      user: {
+        first_name: form.prenom,
+        last_name: form.nom,
+        email: form.email,
+        telephone: form.telephone,
+      },
+    });
     alert("Parent créé avec succès ✔️");
 
     // reset formulaire
@@ -114,6 +130,25 @@ export default function CreateParentPage() {
             setForm({ ...form, email: e.target.value })
           }
         />
+
+        <select
+          className="border p-2 w-full"
+          value={anneeId ?? ""}
+          onChange={(e) => {
+            const id = Number(e.target.value);
+            setAnneeId(id);
+            setClasseId(null);
+            setEleves([]);
+          }}
+          required
+        >
+          <option value="">-- Année --</option>
+          {annees.map((a) => (
+            <option key={a.id} value={a.id}>
+              {a.libelle}
+            </option>
+          ))}
+        </select>
 
         {/* CLASSE */}
         <select

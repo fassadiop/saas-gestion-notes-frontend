@@ -11,13 +11,23 @@ export default function BulletinsPage() {
   const reloadBulletins = () => {
     setLoading(true);
     getBulletins()
-      .then(setBulletins)
+      .then((res) => setBulletins(res.results))
       .finally(() => setLoading(false));
   };
 
   useEffect(() => {
     reloadBulletins();
   }, []);
+
+  const handleValiderDirecteur = async (bulletin: Bulletin) => {
+    // 👉 à adapter selon ton API
+    console.log("Valider directeur", bulletin);
+
+    // exemple typique :
+    // await validerBulletinDirecteur(bulletin.id);
+
+    reloadBulletins();
+  };
 
   const columns = [
     {
@@ -47,6 +57,7 @@ export default function BulletinsPage() {
         <BulletinActions
           bulletin={row.original}
           onUpdated={reloadBulletins}
+          onValiderDirecteur={handleValiderDirecteur}
         />
       ),
     },
